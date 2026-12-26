@@ -1,0 +1,4 @@
+# The public website is in site/. tools/ holds the page builder and is not published.
+[build]
+  publish = "site"
+  ignore = "git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- site netlify.toml"

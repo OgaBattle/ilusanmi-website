@@ -1,0 +1,57 @@
+:root{--ink:#0c0b0b;--body:#595e5c;--muted:#7a7f7c;--line:#ececec;--bg:#fff;--soft:#f9f9f9;--mint:#f1f7ea;--green:#68ac15;--green-d:#3f7a0c;--red:#b4231b;--r:16px;--shadow:0 1px 2px rgba(0,0,0,.04),0 8px 24px rgba(0,0,0,.06)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;font:16px/1.65 "DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--body);background:var(--bg);overflow-x:clip}
+h1,h2,h3,h4{font-family:Outfit,"DM Sans",system-ui,sans-serif;color:var(--ink);font-weight:500;letter-spacing:-.03em;line-height:1.08;margin:0}
+h1{font-size:clamp(40px,6.4vw,76px)}h2{font-size:clamp(32px,4.4vw,48px)}h3{font-size:20px;letter-spacing:-.01em}
+p{margin:0 0 1em}a{color:inherit}img{display:block;max-width:100%}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+.eyebrow{font-size:13px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--red);margin-bottom:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 22px;border-radius:99px;font:600 15px "DM Sans",sans-serif;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:transform .15s,background .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn.pri{background:var(--green);color:#0c1a02}.btn.pri:hover{background:#79bf1f}
+.btn.out{background:#fff;color:var(--ink);border-color:var(--line)}
+.btn:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #b6dd85;outline-offset:2px}
+section{padding:96px 0}
+.head2{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end;margin-bottom:44px}
+.head2 p{margin:0 0 16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow)}
+/* nav */
+.nav{position:sticky;top:0;z-index:20;background:rgba(244,249,238,.92);backdrop-filter:blur(10px);border-bottom:1px solid #e6eedc}
+.nav .wrap{display:flex;align-items:center;gap:28px;height:72px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo img{height:40px;width:auto}
+.logo b{display:block;font:700 18px/1 Outfit,sans-serif;color:var(--red);letter-spacing:.02em}
+.logo small{display:block;font:600 9px/1.4 "DM Sans",sans-serif;color:var(--green-d);letter-spacing:.08em}
+.links{display:flex;gap:26px;padding-left:24px;border-left:1px solid #dfe8d3}
+.links a{text-decoration:none;color:#4b514e;font-size:15px}
+.links a.on,.links a:hover{color:var(--green-d);text-decoration:underline;text-underline-offset:4px}
+.nav .sp{flex:1}
+.nav .wrap>.btn{margin-left:-16px}.nav .wrap>.btn.out{margin-left:0}
+.links a.mob{display:none}
+.menu{display:none;background:none;border:0;width:44px;height:44px;cursor:pointer}
+.menu span{display:block;width:22px;height:2px;background:var(--ink);margin:5px auto}
+/* footer */
+footer{background:#0c0c0c;color:#d7d7d7;padding:72px 0 0;border-bottom:10px solid var(--green)}
+footer .top{display:flex;justify-content:space-between;gap:40px;flex-wrap:wrap;padding-bottom:48px;border-bottom:1px solid #2a2a2a}
+footer .logo b{color:#fff}footer .logo small{color:#9fd45a}
+footer p{margin:14px 0 0;max-width:460px}
+footer h4{color:#fff;font-size:17px;margin-bottom:14px}
+footer nav{display:flex;gap:22px;flex-wrap:wrap}
+footer nav a,footer .top a{color:#d7d7d7;text-decoration:none}
+footer nav a:hover{color:#fff}
+footer .bot{text-align:center;padding:32px 0 40px;font-size:15px}
+.wa{position:fixed;right:18px;bottom:18px;z-index:30;display:flex;align-items:center;gap:8px;background:#25d366;color:#05330f;font-weight:700;text-decoration:none;padding:12px 18px;border-radius:99px;box-shadow:0 8px 24px rgba(0,0,0,.2)}
+.wa svg{width:22px;height:22px}
+@media (max-width:860px){
+  section{padding:64px 0}
+  .head2{grid-template-columns:1fr;gap:12px}
+  .links{display:none;position:absolute;top:72px;left:0;right:0;flex-direction:column;gap:0;padding:8px 24px 16px;background:#f4f9ee;border:0;border-bottom:1px solid #dfe8d3}
+  .links a{padding:12px 0;font-size:17px}
+  .nav.open .links{display:flex}
+  .links a.mob{display:block;color:var(--green-d);font-weight:600}
+  .menu{display:block}
+  .nav .btn{display:none}
+  .wa span{display:none}.wa{padding:14px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
