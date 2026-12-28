@@ -1,4 +1,6 @@
-import html, json, re
+import html, json, re, os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from subscribe_page import subscribe_html, SUB_PLANS
 from urllib.parse import quote
 E = html.escape
 WA = "https://wa.me/2348131381592"
@@ -64,7 +66,7 @@ GALLERY = [("farm-clearing.jpg","Land clearing at the farm"),("farm-seedling-1.j
 WA_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"/></svg>'
 
 def page(name, title, desc, body, active):
-    nav = [("index.html","Home","home"),("plans.html","Plans","plans"),("contact.html","Contact","contact"),("about.html","About us","about")]
+    nav = [("index.html","Home","home"),("plans.html","Plans","plans"),("subscribe.html","Subscribe","subscribe"),("contact.html","Contact","contact"),("about.html","About us","about")]
     links = "".join(f'<a href="{h}"{" class=on" if k==active else ""}>{t}</a>' for h,t,k in nav) + f'<a class="mob" href="{PORTAL}">Client portal</a>'
     return f"""<!DOCTYPE html>
 <html lang="en">
@@ -260,6 +262,9 @@ def pay_panel(p):
     return f"""<div class="payp card" id="pay"><h3>How to pay</h3><p>{note}</p>{''.join(acct_html(k) for k in keys)}
 <ol><li>Transfer the plot price{' and the documentation fee into their accounts' if 'docs' in keys else ''}. Use your full name as the narration.</li><li>Send your transfer receipt to us on WhatsApp, with your full name and email address.</li><li>We’ll send your invoice and receipt, and you can follow your plots, payments and documents in your client portal.</li></ol>
 <div class="end"><a class="btn pri" href="{WA}?text={quote('Hello, I have made a payment for the '+p['name']+' plan. Here is my receipt:')}" target="_blank" rel="noopener">Send receipt on WhatsApp</a><a class="btn out" href="{PORTAL}">Open client portal</a></div></div>"""
+def sub_btn(p):
+    k = next((k for k,v in SUB_PLANS.items() if v["slug"]==p["slug"]), None)
+    return f'<a class="btn pri" href="subscribe.html?plan={k}">Subscribe</a>' if k else ''
 def detail(i,p):
     prev=PLANS[i-1]; nxt=PLANS[(i+1)%len(PLANS)]
     facts="".join(f"<div><dt>{E(k)}:</dt><dd>{E(v)}</dd></div>" for k,v in p["facts"])
@@ -267,7 +272,7 @@ def detail(i,p):
     return f"""<section class="det">{DET_CSS}<div class="wrap">
 <div class="img"><img src="images/{p['img']}" alt="{E(p['alt'])}"></div>
 <div><h1>{p['name']}</h1>{price}<p style="font-size:17px">{E(p['short'])}</p>
-<div class="acts"><button class="btn out" type="button" data-inv>Request an invoice</button><button class="btn pri" type="button" data-pay>How to pay</button></div>
+<div class="acts">{sub_btn(p)}<button class="btn out" type="button" data-inv>Request an invoice</button><button class="btn {'out' if sub_btn(p) else 'pri'}" type="button" data-pay>How to pay</button></div>
 {pay_panel(p)}
 <form class="inv card" name="invoice-request" method="POST" action="thanks.html" data-netlify="true" netlify-honeypot="company">
 <input type="hidden" name="form-name" value="invoice-request"><input type="hidden" name="plan" value="{E(p['name'])}">
@@ -356,6 +361,7 @@ out = {
  "about.html": page("about","About us | Ilúsanmí Farms","Ilúsanmí Farms & Agro Allied Ltd combines land banking with managed oil palm and cocoa farming in Ishara, Ogun State.",about,"about"),
  "contact.html": page("contact","Contact | Ilúsanmí Farms","Talk to Ilúsanmí Farms about owning oil palm or cocoa farmland. Call or WhatsApp 0813 138 1592.",contact,"contact"),
  "thanks.html": page("thanks","Thank you | Ilúsanmí Farms",D,thanks,""),
+ "subscribe.html": page("subscribe","Subscribe | Ilúsanmí Farms","Sign up for an Oil Palm, Cocoa or Self Management plot at Ilúsanmí Farms. One form, no account needed.",subscribe_html(E, WA),"subscribe"),
  "404.html": page("404","Page not found | Ilúsanmí Farms",D,notfound,""),
 }
 for i,p in enumerate(PLANS):
