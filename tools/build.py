@@ -1,6 +1,7 @@
 import html, json, re, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from subscribe_page import subscribe_html, SUB_PLANS
+from terms_page import terms_html
 from urllib.parse import quote
 E = html.escape
 WA = "https://wa.me/2348131381592"
@@ -103,7 +104,7 @@ def page(name, title, desc, body, active):
       <p><a href="tel:+2348039334463">0803 933 4463</a> · <a href="tel:+2348131381592">0813 138 1592</a><br><a href="mailto:ilusanmifarms@gmail.com">ilusanmifarms@gmail.com</a> · <a href="mailto:info@ilusanmifarms.com">info@ilusanmifarms.com</a></p>
     </div>
     <div><h4>Pages</h4><nav aria-label="Footer">{''.join(f'<a href="{h}">{t if t!="Contact" else "Contact us"}</a>' for h,t,k in nav)}</nav>
-      <h4 style="margin-top:26px">Clients</h4><nav><a href="{PORTAL}">Client portal</a><a href="https://calculator.ilusanmifarms.com">ROI calculator</a></nav></div>
+      <h4 style="margin-top:26px">Clients</h4><nav><a href="{PORTAL}">Client portal</a><a href="https://calculator.ilusanmifarms.com">ROI calculator</a><a href="terms.html">Terms and Conditions</a></nav></div>
   </div>
   <div class="bot">© <span id="yr">2026</span> Ilúsanmí Farms &amp; Agro Allied Ltd. All rights reserved.</div>
 </div></footer>
@@ -362,6 +363,7 @@ out = {
  "contact.html": page("contact","Contact | Ilúsanmí Farms","Talk to Ilúsanmí Farms about owning oil palm or cocoa farmland. Call or WhatsApp 0813 138 1592.",contact,"contact"),
  "thanks.html": page("thanks","Thank you | Ilúsanmí Farms",D,thanks,""),
  "subscribe.html": page("subscribe","Subscribe | Ilúsanmí Farms","Sign up for an Oil Palm, Cocoa or Self Management plot at Ilúsanmí Farms. One form, no account needed.",subscribe_html(E, WA),"subscribe"),
+ "terms.html": page("terms","Terms and Conditions | Ilúsanmí Farms","The terms that apply to buying an oil palm, cocoa or self management plot at Ilúsanmí Farms.",terms_html(),""),
  "404.html": page("404","Page not found | Ilúsanmí Farms",D,notfound,""),
 }
 for i,p in enumerate(PLANS):

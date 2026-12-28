@@ -94,11 +94,11 @@ def subscribe_html(E, WA):
 
 <fieldset><legend>6. Please confirm</legend><div class="ag">
 <label><input type="checkbox" name="agree_instalments" value="yes" required><span>I can pay in full or in instalments over up to 3 months. If payment isn’t complete after 3 months, a 5% monthly surcharge applies, and if Ilúsanmí’s price has changed, my invoice is no longer valid and the balance is worked out at the current price.</span></label>
-<label data-for="managed"><input type="checkbox" name="agree_management" value="yes"><span>Ilúsanmí Farms will manage my land for 30 years. The 30-year cycle starts only when my payment is complete and my documentation is done.</span></label>
+<label data-for="managed"><input type="checkbox" name="agree_management" value="yes"><span>Ilúsanmí Farms will manage my land for 30 years, starting as set out in my land sale agreement.</span></label>
 <label><input type="checkbox" name="agree_refunds" value="yes" required><span>Refunds are not possible once payment is made and farm development begins. I can transfer my plot to another buyer at the prevailing price.</span></label>
 <label><input type="checkbox" name="agree_next_of_kin" value="yes" required><span>In case of death or permanent disability, my property will be handed over to the next of kin named above.</span></label>
 <label><input type="checkbox" name="agree_true_info" value="yes" required><span>The information I’ve given is true.</span></label>
-<label><input type="checkbox" name="agree_faq" value="yes" required><span>I have read the <a href="index.html#faq" target="_blank">Ilúsanmí Farms FAQ</a>.</span></label>
+<label><input type="checkbox" name="agree_faq" value="yes" required><span>I have read and accept the <a href="terms.html" target="_blank">Terms and Conditions</a> and have read the <a href="index.html#faq" target="_blank">FAQ</a>.</span></label>
 </div></fieldset>
 
 <div><button class="btn pri" type="submit" id="subbtn" style="width:100%;min-height:54px;font-size:17px">Submit my sign-up</button>
